@@ -1060,7 +1060,10 @@ button {
     }
     .publication-notice p { margin: 0; line-height: 1.5; font-size: clamp(.96rem, 1.8vw, 1.12rem); }
     .publication-notice strong { color: #f3dfaa; }
-    .publication-notice a { color: #fff; font-weight: 700; white-space: nowrap; }
+    .publication-notice a { color: #fff; font-weight: 700; text-underline-offset: .18em; overflow-wrap: anywhere; }
+    .publication-links { display: flex; justify-content: center; flex-wrap: wrap; gap: .15rem 1.25rem; margin-top: .4rem; }
+    .publication-links a { padding: .25rem 0; }
+    .publication-links a:focus-visible { outline: 2px solid #f3dfaa; outline-offset: 3px; }
 
     /* Chat formatting stays in the browser and adds no model tokens. */
     .chat-message-body { margin-top: 5px; line-height: 1.65; }
@@ -1090,8 +1093,15 @@ button {
   <h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">Solomon For Jesus — Christian Answers, Prayer, Bible Study, and Hope in Jesus Christ</h1>
   <div class="page">
 
-    <section class="publication-notice" aria-label="New publication announcement">
-      <p><strong>NOW LIVE:</strong> Our first publication, <em>Fingerprint of Reality: Science, Design, and the Truth Beyond Matter</em> by Gary Dearing. <a href="https://solomonforjesus.org/reader/fingerprint/">Read Free →</a></p>
+    <section class="publication-notice" aria-label="New Fingerprint of Reality editions">
+      <p><strong>New from Solomon Christian Publishing</strong></p>
+      <p>Three new <em>Fingerprint of Reality</em> editions are available to read free online.</p>
+      <nav class="publication-links" aria-label="Read Fingerprint of Reality online">
+        <a href="https://solomonforjesus.org/reader/fingerprint-young-readers/">Young Reader’s Edition</a>
+        <a href="https://solomonforjesus.org/reader/fingerprint-bible-study/">Bible Study Participant Guide</a>
+        <a href="https://solomonforjesus.org/reader/fingerprint-bible-study-leader/">Bible Study Leader’s Guide</a>
+        <a href="https://solomonforjesus.org/reader/fingerprint/">Original book</a>
+      </nav>
     </section>
 
     <header class="site-header">
