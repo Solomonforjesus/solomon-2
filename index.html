@@ -5511,6 +5511,7 @@ function startPrayerRequest() {
     // Keep recent turns only in this page's memory; never share them across visitors.
     const solomonConversation = [];
     let solomonReplyPending = false;
+    let solomonConversationCounted = false;
     function rememberSolomonTurn(role, content) {
       solomonConversation.push({ role, content });
       while (solomonConversation.length > 8 || solomonConversation.reduce((n, turn) => n + turn.content.length, 0) > 8000) {
@@ -5559,6 +5560,14 @@ function startPrayerRequest() {
           if (response.ok && data.source !== "christian_scope") {
             rememberSolomonTurn("user", text);
             rememberSolomonTurn("assistant", data.reply);
+            if (!solomonConversationCounted) {
+              solomonConversationCounted = true;
+              try {
+                window.va?.("event", { name: "Solomon Conversation Started" });
+              } catch {
+                // Analytics must not interrupt a reply.
+              }
+            }
           }
         } else {
           renderChatMessage(solomonMessage, "Solomon", data.error || "I could not answer that yet. Please try again.");
